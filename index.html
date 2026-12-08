@@ -1,0 +1,824 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bun Appetit | Cheesy Delight Burger</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8e9;
+    color: #422817;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    background: #482817;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #ffc65c;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffc65c;
+}
+
+/* HERO */
+.hero {
+    background: #f5dfb9;
+    padding: 55px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.hero-text {
+    flex: 1;
+    min-width: 260px;
+}
+
+.hero-text small {
+    color: #a35d22;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    color: #582e16;
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.1;
+    margin: 15px 0;
+}
+
+.hero h2 {
+    color: #b46b24;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 520px;
+    margin-bottom: 20px;
+}
+
+.hero-price {
+    display: inline-block;
+    background: #8c481d;
+    color: white;
+    padding: 12px 27px;
+    border-radius: 30px;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.hero-images {
+    flex: 1;
+    min-width: 260px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 12px;
+}
+
+.hero-images img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 5px solid white;
+    box-shadow: 0 6px 15px #6b401d33;
+}
+
+.hero-images img:nth-child(2) {
+    height: 220px;
+    margin-top: 35px;
+}
+
+/* GENERAL SECTION */
+section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    color: #7e401c;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #806b58;
+    margin: 0 auto 35px;
+    max-width: 700px;
+}
+
+/* PRODUCT BOX */
+.product-box {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    border: 2px solid #efd5a9;
+    box-shadow: 0 5px 15px #0000000c;
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.product-box h3 {
+    color: #a25a22;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.side-dish {
+    margin-top: 20px;
+    padding: 17px;
+    background: #fff2d8;
+    border-radius: 12px;
+    border-left: 5px solid #d99a38;
+}
+
+/* INGREDIENTS */
+.ingredients-section {
+    background: #f4e3c5;
+}
+
+.ingredient-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.ingredient-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    border: 1px solid #e8cfaa;
+    border-bottom: 5px solid #b66a2c;
+    box-shadow: 0 4px 10px #0000000b;
+}
+
+.ingredient-card h3 {
+    color: #914a20;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.ingredient-card ul {
+    padding-left: 20px;
+}
+
+.ingredient-card li {
+    margin: 6px 0;
+}
+
+/* CHEMISTRY */
+.chemistry-section {
+    background: #fff8e9;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.info-card {
+    background: white;
+    border: 1px solid #e8d3b5;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 12px #0000000b;
+}
+
+.info-card h3 {
+    color: #a65b24;
+    margin-bottom: 12px;
+}
+
+.highlight {
+    color: #a45a20;
+    font-weight: bold;
+}
+
+.chemistry-note {
+    margin-top: 25px;
+    background: #f6e6c9;
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 6px solid #b87532;
+}
+
+/* MATH SECTION */
+.math-section {
+    background: #f4e3c5;
+}
+
+.math-box {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    border: 1px solid #e8cfaa;
+    box-shadow: 0 4px 12px #0000000b;
+}
+
+.math-box h3 {
+    color: #914a20;
+    margin-bottom: 15px;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 400px;
+}
+
+th, td {
+    border: 1px solid #e5cda9;
+    padding: 13px;
+    text-align: center;
+}
+
+th {
+    background: #85431e;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #fff4e2;
+}
+
+/* CALCULATOR */
+.calculator {
+    background: #fff;
+    padding: 30px;
+    border-radius: 18px;
+    border: 2px solid #e5c99e;
+    box-shadow: 0 5px 15px #0000000b;
+}
+
+.calculator h3 {
+    color: #85431e;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.calculator input {
+    width: 100%;
+    max-width: 300px;
+    padding: 13px;
+    margin: 15px 0;
+    border: 2px solid #d8ae75;
+    border-radius: 8px;
+    font-size: 17px;
+}
+
+button {
+    background: #85431e;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #b66a2c;
+}
+
+#result {
+    margin-top: 22px;
+    padding: 20px;
+    background: #fff3dc;
+    border-radius: 12px;
+    display: none;
+}
+
+#result h4 {
+    color: #85431e;
+    margin-bottom: 10px;
+}
+
+#result p {
+    margin: 6px 0;
+}
+
+/* FOOTER */
+footer {
+    background: #482817;
+    color: white;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+footer h2 {
+    color: #ffc65c;
+    margin-bottom: 8px;
+}
+
+footer p {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* MOBILE */
+@media(max-width: 650px) {
+    header {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    .hero {
+        padding: 40px 7%;
+    }
+
+    .hero-images img {
+        height: 190px;
+    }
+
+    .hero-images img:nth-child(2) {
+        height: 165px;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="logo">BUN APPETIT</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#product">PRODUCT</a>
+        <a href="#ingredients">INGREDIENTS</a>
+        <a href="#chemistry">CHEMISTRY</a>
+        <a href="#math">STOICHIOMETRY</a>
+    </nav>
+</header>
+
+<!-- FIRST PART / PRODUCT ADVERTISEMENT -->
+<div class="hero" id="home">
+
+    <div class="hero-text">
+
+        <small>WELCOME TO BUN APPETIT</small>
+
+        <h1>CHEESY<br>DELIGHT BURGER</h1>
+
+        <h2>Big Flavor. Cheesy Goodness.</h2>
+
+        <p>
+            A delicious, juicy, and flavorful gourmet burger
+            made with seasoned beef, melted cheddar and
+            mozzarella cheese, crispy bacon, fresh vegetables,
+            sautéed onions and mushrooms, and rich sauces.
+        </p>
+
+        <p>
+            Served with crispy golden fries and ketchup
+            for the perfect meal!
+        </p>
+
+        <div class="hero-price">₱199.00 / SET</div>
+
+    </div>
+
+    <!-- ONLY TWO FOOD PICTURES IN THE FIRST PART -->
+    <div class="hero-images">
+
+        <img
+        src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800"
+        alt="Cheesy gourmet burger">
+
+        <img
+        src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600"
+        alt="Golden french fries">
+
+    </div>
+
+</div>
+
+<!-- PRODUCT DETAILS -->
+<section id="product">
+
+    <h2 class="section-title">OUR SIGNATURE MEAL</h2>
+
+    <p class="section-subtitle">
+        The perfect combination of flavor, quality,
+        and satisfaction in every serving.
+    </p>
+
+    <div class="product-box">
+
+        <h3>Cheesy Delight Burger</h3>
+
+        <p>
+            Experience the delicious combination of a perfectly
+            seasoned beef patty, melted cheddar and mozzarella,
+            crispy bacon, fresh vegetables, sautéed onions
+            and mushrooms, and a rich blend of sauces.
+        </p>
+
+        <br>
+
+        <h3>Side Dish: French Fries with Ketchup</h3>
+
+        <p>
+            Enjoy crispy, golden french fries served with
+            delicious ketchup to complement the rich and
+            savory taste of our burger.
+        </p>
+
+        <div class="side-dish">
+            <h3>COMPLETE MEAL: ₱199.00</h3>
+            <p>
+                1 Cheesy Delight Burger + 1 Serving of Fries
+                + Ketchup
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ingredients-section" id="ingredients">
+
+    <h2 class="section-title">OUR INGREDIENTS</h2>
+
+    <p class="section-subtitle">
+        Quality ingredients make every bite special!
+    </p>
+
+    <div class="ingredient-grid">
+
+        <div class="ingredient-card">
+            <h3>Main Ingredients</h3>
+            <ul>
+                <li>Burger buns</li>
+                <li>Ground beef patty</li>
+                <li>Cheddar cheese</li>
+                <li>Mozzarella cheese</li>
+                <li>Bacon</li>
+                <li>Lettuce</li>
+                <li>Tomatoes</li>
+                <li>White onions</li>
+                <li>Red onions</li>
+                <li>Mushrooms</li>
+            </ul>
+        </div>
+
+        <div class="ingredient-card">
+            <h3>Seasonings</h3>
+            <ul>
+                <li>Salt</li>
+                <li>Black pepper</li>
+                <li>Garlic powder</li>
+                <li>Paprika</li>
+                <li>Worcestershire sauce</li>
+            </ul>
+        </div>
+
+        <div class="ingredient-card">
+            <h3>Sauces</h3>
+            <ul>
+                <li>Mayonnaise</li>
+                <li>Ketchup</li>
+                <li>Mustard (Optional)</li>
+                <li>Hot sauce (Optional)</li>
+            </ul>
+        </div>
+
+        <div class="ingredient-card">
+            <h3>Side Dish Ingredients</h3>
+            <ul>
+                <li>Potatoes / French fries</li>
+                <li>Ketchup</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CHEMISTRY -->
+<section class="chemistry-section" id="chemistry">
+
+    <h2 class="section-title">THE CHEMISTRY OF FLAVOR</h2>
+
+    <p class="section-subtitle">
+        Discover the science behind our delicious burger!
+    </p>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3>The Maillard Reaction</h3>
+
+            <p>
+                The Maillard Reaction happens when the ground
+                beef patty is grilled and the burger buns are toasted.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>How Does It Happen?</h3>
+
+            <p>
+                During cooking, amino acids react with reducing
+                sugars under heat, producing brown-colored
+                compounds and flavorful aromas.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Why Is It Important?</h3>
+
+            <p>
+                This chemical reaction contributes to the
+                burger's delicious roasted flavor, appealing
+                brown color, and appetizing smell.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="chemistry-note">
+        <h3 class="highlight">CHEMISTRY IN EVERY BITE!</h3>
+
+        <p>
+            The Maillard Reaction shows how chemistry plays
+            an important role in food preparation. Heat causes
+            chemical changes that improve the flavor, color,
+            and aroma of our burger.
+        </p>
+    </div>
+
+</section>
+
+<!-- MATHEMATICS AND STOICHIOMETRY -->
+<section class="math-section" id="math">
+
+    <h2 class="section-title">MATHEMATICS MEETS CHEMISTRY</h2>
+
+    <p class="section-subtitle">
+        Ingredient Ratios, Proportions, and Stoichiometry
+    </p>
+
+    <!-- ONE BURGER -->
+    <div class="math-box">
+
+        <h3>INGREDIENT RATIO: FOR 1 BURGER</h3>
+
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th>Ingredient</th>
+                    <th>Quantity</th>
+                </tr>
+
+                <tr><td>Burger bun</td><td>1</td></tr>
+                <tr><td>Ground beef patty</td><td>1</td></tr>
+                <tr><td>Cheddar cheese</td><td>1 slice</td></tr>
+                <tr><td>Mozzarella cheese</td><td>1 serving</td></tr>
+                <tr><td>Bacon</td><td>2 strips</td></tr>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- THREE BURGERS -->
+    <div class="math-box">
+
+        <h3>INGREDIENT RATIO: FOR 3 BURGERS</h3>
+
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th>Ingredient</th>
+                    <th>1 Burger</th>
+                    <th>3 Burgers</th>
+                </tr>
+
+                <tr><td>Burger buns</td><td>1</td><td>3</td></tr>
+                <tr><td>Beef patties</td><td>1</td><td>3</td></tr>
+                <tr><td>Cheddar cheese</td><td>1 slice</td><td>3 slices</td></tr>
+                <tr><td>Mozzarella</td><td>1 serving</td><td>3 servings</td></tr>
+                <tr><td>Bacon</td><td>2 strips</td><td>6 strips</td></tr>
+            </table>
+        </div>
+
+        <br>
+
+        <p>
+            For 3 burgers, multiply each ingredient quantity
+            by 3. Therefore, we need 3 buns, 3 beef patties,
+            3 slices of cheddar cheese, 3 servings of mozzarella,
+            and 6 strips of bacon.
+        </p>
+
+    </div>
+
+    <!-- STOICHIOMETRY EXPLANATION -->
+    <div class="math-box">
+
+        <h3>CONNECTION TO STOICHIOMETRY</h3>
+
+        <p>
+            This is connected to <span class="highlight">
+            stoichiometry</span> because both involve calculating
+            and maintaining the correct quantitative relationships
+            between different substances or components.
+        </p>
+
+        <br>
+
+        <p>
+            In food preparation, accurate measurements help
+            ensure that every burger has the same proportions,
+            flavor, and quality.
+        </p>
+
+        <br>
+
+        <p>
+            Just as chemists use ratios to calculate the correct
+            amounts of substances in chemical reactions, we use
+            ingredient ratios to prepare consistent and delicious
+            burgers.
+        </p>
+
+    </div>
+
+    <!-- CALCULATOR -->
+    <div class="calculator">
+
+        <h3>BURGER SET CALCULATOR</h3>
+
+        <p>
+            Calculate the ingredients needed and the total
+            selling price based on the number of burger sets.
+        </p>
+
+        <label for="burgerCount">
+            <strong>Enter Number of Burger Sets:</strong>
+        </label>
+
+        <br>
+
+        <input
+            type="number"
+            id="burgerCount"
+            min="1"
+            max="1000"
+            value="1"
+        >
+
+        <br>
+
+        <button onclick="calculateIngredients()">
+            CALCULATE
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>BUN APPETIT</h2>
+
+    <h3>Cheesy Delight Burger</h3>
+
+    <p>Big Flavor. Cheesy Goodness.</p>
+
+    <p>₱199.00 per complete set</p>
+
+    <br>
+
+    <p>© 2026 Bun Appetit</p>
+
+    <p>Where Food Meets Science and Mathematics!</p>
+
+</footer>
+
+<!-- CALCULATOR SCRIPT -->
+<script>
+
+function calculateIngredients() {
+
+    let count = Number(
+        document.getElementById("burgerCount").value
+    );
+
+    let result = document.getElementById("result");
+
+    if (!Number.isInteger(count) || count < 1 || count > 1000) {
+
+        result.style.display = "block";
+
+        result.innerHTML =
+        "Please enter a whole number from 1 to 1000.";
+
+        return;
+    }
+
+    let totalPrice = count * 199;
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+
+        <h4>INGREDIENTS FOR ${count} BURGER SET(S)</h4>
+
+        <p>🍞 Burger buns: ${count}</p>
+
+        <p>🥩 Ground beef patties: ${count}</p>
+
+        <p>🧀 Cheddar cheese: ${count} slices</p>
+
+        <p>🧀 Mozzarella cheese: ${count} servings</p>
+
+        <p>🥓 Bacon: ${count * 2} strips</p>
+
+        <p>🍟 Fries: ${count} servings</p>
+
+        <p>🍅 Ketchup: ${count} servings</p>
+
+        <hr style="margin:15px 0;">
+
+        <h4>ORDER SUMMARY</h4>
+
+        <p>Number of sets: ${count}</p>
+
+        <p>Price per set: ₱199.00</p>
+
+        <h4>TOTAL: ₱${totalPrice.toLocaleString(
+            "en-PH",
+            {minimumFractionDigits: 2}
+        )}</h4>
+
+        <p>Formula: ${count} × ₱199.00</p>
+
+    `;
+}
+
+</script>
+
+</body>
+</html>
